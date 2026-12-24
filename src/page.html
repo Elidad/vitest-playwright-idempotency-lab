@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf8">
+    <title>Processed events</title>
+  </head>
+  <body>
+    <h1>Processed events</h1>
+    <ul id="events"></ul>
+    <script>
+      fetch("/events")
+        .then((response) => response.json())
+        .then((events) => {
+          for (const event of events) {
+            const item = document.createElement("li");
+            item.textContent = `${event.id} ${event.type}`;
+            document.getElementById("events").append(item);
+          }
+        });
+    </script>
+  </body>
+</html>
